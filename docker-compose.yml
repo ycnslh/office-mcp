@@ -13,10 +13,11 @@ services:
     container_name: office-mcp
     env_file:
       - .env
-    ports:
-      # Host port 18080 (8080 is often taken on dev/CI runners).
-      # Inside the docker network LibreChat still reaches office-mcp on :8080.
-      - "18080:8080"
+    # Aucun port publie sur l'hote : en production l'acces passe par Traefik
+    # (docker-compose.traefik.yml, réseau proxy-network) ou par le reseau Docker.
+    # Pour un test local hors Traefik : ajouter un override avec "18080:8080".
+    expose:
+      - "8080"
     volumes:
       - office_mcp_data:/data
     restart: unless-stopped

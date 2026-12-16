@@ -119,9 +119,9 @@ jobs:
 
       - name: Wait for office-mcp health
         run: |
-          echo "Waiting for office-mcp on host port 18080..."
+          echo "Waiting for office-mcp /health (port interne 8080, via le conteneur)..."
           for i in $(seq 1 18); do
-            if curl -sf "http://localhost:18080/health" > /dev/null; then
+            if docker exec office-mcp curl -sf "http://localhost:8080/health" > /dev/null; then
               echo "office-mcp healthy (attempt $i)"
               break
             fi
@@ -136,7 +136,7 @@ jobs:
 
       - name: Smoke test
         run: |
-          curl -sf "http://localhost:18080/health" | grep -q '"status":"ok"' \
+          docker exec office-mcp curl -sf "http://localhost:8080/health" | grep -q '"status":"ok"' \
             && echo "PASS  office-mcp /health" \
             || { echo "FAIL  office-mcp /health"; exit 1; }
 
