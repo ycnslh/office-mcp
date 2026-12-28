@@ -3,6 +3,14 @@ name: CI/CD office-mcp
 on:
   push:
     branches: [main]
+    paths-ignore:
+      # The server loads Markdown rules from src/ at runtime.
+      - "*.md"
+      - "docs/**"
+      - ".github/**/*.md"
+      - ".claude/**/*.md"
+      - ".agents/**/*.md"
+      - "scripts/*.md"
   pull_request:
     branches: [main]
   workflow_dispatch:

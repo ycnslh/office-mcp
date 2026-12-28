@@ -17,5 +17,7 @@ conversion needs LibreOffice.
 
 Never commit documents containing personal data, OAuth tokens or environment
 files. Obtain explicit approval before using live Graph or MCP services,
-deploying or merging to main. Pushes to main in the repositories listed in
-`.github/workflows/ci.yml` can deploy even for documentation alone.
+deploying or merging to main. See the push exclusions in
+`.github/workflows/ci.yml`. Root Markdown and docs/ alone skip the main workflow.
+Markdown rules under src/ are application resources and can trigger deployment.
+Pull requests still run the checks.
